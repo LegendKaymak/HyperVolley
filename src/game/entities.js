@@ -32,6 +32,7 @@ export class Blob {
     this.extraJumps = 0;   // Çift Zıplama pasifi 1 yapar
     this.glide = false;    // Süzülme pasifi
     this.hitMul = 1;       // Sert Vuruş pasifi
+    this.meterMul = 1;     // Işık Toplayıcı pasifi: Hyper barı dolma hızı
   }
 
   reset(x = this.homeX ?? CONFIG.blob.startX[this.team]) {
@@ -61,6 +62,9 @@ export class Blob {
     this.weakTimer = 0;         // Uyuştur: vuruşlar zayıf
     this.rootTimer = 0;         // Kök Sal: zıplayamaz
     this.knockTimer = 0;        // Fırtına Darbesi: geriye savrulma
+    this.dazzleTimer = 0;       // Göz Kamaşması (Solmir): kontroller gecikmeli
+    this.dazzleDelay = 0;       //   gecikme (sn)
+    this.sealTimer = 0;         // Hyper Tutulma: aktif yetenek kullanılamaz
     this.knockVx = 0;
   }
 

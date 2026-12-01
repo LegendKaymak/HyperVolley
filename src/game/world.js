@@ -68,6 +68,22 @@ export class GameWorld {
     this.rallyHits = 0;
   }
 
+  /**
+   * Göz Kamaşması (Solmir): blob'un hareket/zıplama girişleri bir halka tamponda tutulur;
+   * etki sürerken "delay" saniye önceki giriş uygulanır (insan ve yapay zeka için aynı).
+   */
+  delayedControl(b, ctrl, dt) {
+    const N = 48;   // 0.8 sn'lik geçmiş (60 Hz)
+    if (!b.inputHist) { b.inputHist = Array.from({ length: N }, () => ({ move: 0, jump: false })); b.inputHead = 0; }
+    b.inputHead = (b.inputHead + 1) % N;
+    const slot = b.inputHist[b.inputHead];
+    slot.move = ctrl.move || 0; slot.jump = !!ctrl.jump;
+    if (!(b.dazzleTimer > 0)) return ctrl;
+    const lag = Math.min(N - 1, Math.round(b.dazzleDelay / dt));
+    const old = b.inputHist[(b.inputHead - lag + N) % N];
+    return { move: old.move, jump: old.jump, ability: ctrl.ability };
+  }
+
   /** Maç başında: bütün blob'ların Hyper barları sıfırlanır. */
   resetHyper() {
     this.rallyHits = 0;
@@ -85,7 +101,7 @@ export class GameWorld {
     if (blob.hyperArmed) { hitHyper(blob, this.ctx, ball); return; }
     if (blob.hyperTimer > 0 || blob.hyperMeter >= 1) return;
     const S = CONFIG.hyper;
-    blob.hyperMeter = Math.min(1, blob.hyperMeter + S.perHit + (this.rallyHits > 6 ? S.rallyBonus : 0));
+    blob.hyperMeter = Math.min(1, blob.hyperMeter + (S.perHit + (this.rallyHits > 6 ? S.rallyBonus : 0)) * (blob.meterMul || 1));
   }
 
   /** Hayal Top: rakip takımın sahte toplarını kaldır (team verilmezse hepsi). */
@@ -248,6 +264,8 @@ export class GameWorld {
       b.freezeTimer = Math.max(0, b.freezeTimer - dt);
       b.weakTimer = Math.max(0, b.weakTimer - dt);
       b.rootTimer = Math.max(0, b.rootTimer - dt);
+      b.dazzleTimer = Math.max(0, b.dazzleTimer - dt);
+      b.sealTimer = Math.max(0, b.sealTimer - dt);
       if (b.isClone && input) { b.cloneTimer -= dt; if (b.cloneTimer <= 0) this.dismissClone(b); }
       // Hyper: süresi bitince sona erer
       b.hyperShow = Math.max(0, b.hyperShow - dt);
@@ -270,7 +288,11 @@ export class GameWorld {
     }
 
     // Hareket
-    for (let i = 0; i < this.blobs.length; i++) if (!this.blobs[i].ghost) stepBlob(this.blobs[i], input ? controls[i] || NO_INPUT : NO_INPUT, dt, ev);
+    for (let i = 0; i < this.blobs.length; i++) {
+      const b = this.blobs[i];
+      if (b.ghost) continue;
+      stepBlob(b, this.delayedControl(b, input ? controls[i] || NO_INPUT : NO_INPUT, dt), dt, ev);
+    }
     if (ball.stallTimer > 0 && !ball.hover) {
       // Gök Askısı: top zamanda donar (hızı korunur, süre bitince kaldığı yerden devam eder)
       ball.prevX = ball.x; ball.prevY = ball.y; ball.prevRot = ball.rot;

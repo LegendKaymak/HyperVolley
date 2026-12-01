@@ -135,6 +135,9 @@ export const CONFIG = {
     yuksekNota: { cooldown: 14, range: 210, lift: 620 },                       // Yakındaki topu ses dalgasıyla dikine havaya kaldırır.
     gokAskisi: { cooldown: 14, duration: 1.0 },                                // Top kısa süre havada asılı kalır.
     firtinaDarbesi: { cooldown: 19, knockVx: 720, knockTime: 0.35, hop: 380 }, // Rakip fileden geriye savrulur.
+    // Solmir: güneş tutulması teması
+    isikToplayici: { meterMul: 1.4 },                                          // Pasif: Hyper barı %40 daha hızlı dolar.
+    gozKamasmasi: { cooldown: 18, duration: 2, delay: 0.12 },                  // Aktif: rakibin kontrolleri bir süre gecikmeli çalışır.
   },
 
   // ---------------------------------------------------------------------------

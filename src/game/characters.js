@@ -8,8 +8,9 @@ import { CONFIG } from '../config.js';
 const hex = (n) => `#${n.toString(16).padStart(6, '0')}`;
 const lum = (c) => (0.299 * ((c >> 16) & 255) + 0.587 * ((c >> 8) & 255) + 0.114 * (c & 255)) / 255;
 // ui: yazı ve koyu yazılı düğmeler için okunur renk (çok koyu karakterlerde açık tonu kullanılır)
-const mk = (id, name, color, dark, light, passive, active, style, hyper) =>
-  ({ id, name, color, dark, light, css: hex(color), ui: hex(lum(color) < 0.42 ? light : color), passive, active, style, hyper });
+// eye: isteğe bağlı göz rengi (varsayılan koyu)
+const mk = (id, name, color, dark, light, passive, active, style, hyper, eye) =>
+  ({ id, name, color, dark, light, css: hex(color), ui: hex(lum(color) < 0.42 ? light : color), passive, active, style, hyper, eye });
 
 // Kimlikler (id) kayıtlı verilerle uyum için sabit kalır; ekranda görünen ad "name"dir.
 export const CHARACTERS = [
@@ -49,6 +50,7 @@ export const CHARACTERS = [
   mk('cinar',    'Diken',     0x4c7a2a, 0x2c4d14, 0xb7d99a, 'devBlob',        'kokSal',       'Köklü', 'derinKok'),
   mk('kivilcim', 'Kıvılcım',  0xfff23d, 0xb8aa00, 0xfffbb8, 'hizliAyaklar',   'kisaDevre',    'Sabotajcı', 'karartma'),
   mk('bora',     'Bora',      0x4a63c9, 0x2a3d8a, 0xb3c1f5, 'devBlob',        'firtinaDarbesi', 'Ezici', 'karaBora'),
+  mk('solmir',   'Solmir',    0x232c66, 0x11173a, 0xffd27a, 'isikToplayici',  'gozKamasmasi', 'Güneş Bilgesi', 'tutulma', 0xffc94a),
 ];
 
 export const getCharacter = (id) => CHARACTERS.find((c) => c.id === id) || null;
@@ -64,7 +66,7 @@ const DEFAULT_LOOK = CONFIG.teams.map((t) => ({ ...t }));
 export function setTeamLook(team, char) {
   const src = char || DEFAULT_LOOK[team];
   Object.assign(CONFIG.teams[team], {
-    name: src.name, color: src.color, dark: src.dark, light: src.light, css: src.ui || src.css,
+    name: src.name, color: src.color, dark: src.dark, light: src.light, css: src.ui || src.css, eye: src.eye,
   });
   if (typeof document !== 'undefined') document.documentElement.style.setProperty(`--p${team}`, src.ui || src.css);
 }

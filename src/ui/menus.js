@@ -37,8 +37,9 @@ function blobSvg(c, crop = 'full', cls = 'bl') {
     ${shape(1, 0, hx(c.dark))}${shape(0.9, 1, c.css)}
     <ellipse cx="${cx - 7}" cy="${body - 6}" rx="3.4" ry="6" fill="#fff" opacity=".28"/>
     <ellipse cx="${cx - 5}" cy="${head - 6}" rx="4" ry="2.4" fill="#fff" opacity=".8"/>
-    <ellipse cx="${cx - 4}" cy="${head}" rx="1.5" ry="2.8" fill="#0d0f14"/>
-    <ellipse cx="${cx + 4}" cy="${head}" rx="1.5" ry="2.8" fill="#0d0f14"/>
+    ${c.eye != null ? `<ellipse cx="${cx - 4}" cy="${head}" rx="3" ry="4.2" fill="${hx(c.eye)}" opacity=".25"/><ellipse cx="${cx + 4}" cy="${head}" rx="3" ry="4.2" fill="${hx(c.eye)}" opacity=".25"/>` : ''}
+    <ellipse cx="${cx - 4}" cy="${head}" rx="1.5" ry="2.8" fill="${c.eye != null ? hx(c.eye) : '#0d0f14'}"/>
+    <ellipse cx="${cx + 4}" cy="${head}" rx="1.5" ry="2.8" fill="${c.eye != null ? hx(c.eye) : '#0d0f14'}"/>
   </svg>`;
 }
 

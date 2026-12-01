@@ -1,7 +1,7 @@
 // HyperVolley service worker — oyunu internetsiz de açılabilir yapar.
 // Strateji: sayfa (HTML) için önce ağ, yoksa önbellek; diğer dosyalar için önce önbellek.
 // Yeni sürüm yayınlayınca VERSION'ı değiştirin (eski önbellek silinir).
-const VERSION = 'hv-v28';
+const VERSION = 'hv-v29';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(['./', './manifest.webmanifest', './icons/icon-192.png'])).catch(() => {}));

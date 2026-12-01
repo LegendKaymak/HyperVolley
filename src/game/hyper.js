@@ -17,7 +17,7 @@
 //    onCross(b, ctx, fromTeam)     — top fileyi geçince (sürerken)
 // =============================================================================
 import { CONFIG } from '../config.js';
-import { teleportUnderBall, spawnDecoy, knockBack, cleanseTeam } from './abilities.js';
+import { teleportUnderBall, spawnDecoy, knockBack, cleanseTeam, dazzle } from './abilities.js';
 import { predictPath } from './physics.js';
 
 const H = () => CONFIG.hyper;
@@ -278,6 +278,13 @@ export const HYPERS = {
     start(b, ctx) {
       ctx.ball.stallTimer = Math.max(ctx.ball.stallTimer, 1.6);
       for (const f of foes(b, ctx)) f.freezeTimer = Math.max(f.freezeTimer, 1);
+    },
+  },
+  tutulma: {
+    name: 'Tutulma', desc: 'Güneş tutulur: rakibin kontrolleri 5 sn daha çok gecikir, aktif yeteneği kilitlenir', duration: 0,
+    en: { name: 'Eclipse', desc: 'The sun goes dark: opponent\'s controls lag harder for 5 s and their active is sealed' },
+    start(b, ctx) {
+      for (const f of foes(b, ctx)) { dazzle(f, 5, 0.22); f.sealTimer = Math.max(f.sealTimer, 5); ctx.emit({ type: 'eclipse', blob: b, target: f }); }
     },
   },
   karaBora: {

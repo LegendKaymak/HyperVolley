@@ -258,6 +258,13 @@ export class Sfx {
 
   ability(id) {
     switch (id) {
+      case 'gozKamasmasi':
+        // Güneş parlaması: parıldayan, yükselen çan + tiz ışık süpürmesi
+        this.tone({ type: 'sine', f0: 880, f1: 1760, dur: 0.35, vol: 0.09 });
+        this.tone({ type: 'triangle', f0: 1320, f1: 2640, dur: 0.3, vol: 0.05, delay: 0.05 });
+        this.tone({ type: 'sine', f0: 2093, dur: 0.5, vol: 0.04, delay: 0.12 });
+        this.noise({ dur: 0.4, vol: 0.08, type: 'highpass', f0: 2500, f1: 7000, attack: 0.08, release: 0.3 });
+        break;
       case 'gucVurusu':
         this.noise({ dur: 0.35, vol: 0.14, type: 'bandpass', f0: 400, f1: 2400, q: 1.4, attack: 0.15, release: 0.35 });
         this.tone({ type: 'sine', f0: 220, f1: 440, dur: 0.3, vol: 0.08 });
@@ -360,6 +367,15 @@ export class Sfx {
       default:
         this.tone({ type: 'sine', f0: 500, f1: 700, dur: 0.12, vol: 0.08 });
     }
+  }
+
+  /** Hyper Tutulma: güneş kararır — derin, alçalan uğultu ve soğuk çınlama. */
+  eclipse() {
+    if (!this.ctx) return;
+    this.tone({ type: 'sine', f0: 220, f1: 55, dur: 1.1, vol: 0.16 });
+    this.tone({ type: 'triangle', f0: 110, f1: 40, dur: 1.0, vol: 0.08, delay: 0.05 });
+    this.noise({ dur: 0.9, vol: 0.1, type: 'lowpass', f0: 3000, f1: 200, attack: 0.05, release: 0.6 });
+    this.tone({ type: 'sine', f0: 1568, dur: 0.9, vol: 0.035, delay: 0.25 });
   }
 
   /** Kalkan topu geri çevirdi: parlak, metalik bir "ding" + hava sesi. */

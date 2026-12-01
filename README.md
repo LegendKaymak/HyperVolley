@@ -10,7 +10,7 @@
 ![Vite](https://img.shields.io/badge/Vite-6-646cff?style=flat-square&logo=vite&logoColor=white&labelColor=0f2433)
 ![WebGPU](https://img.shields.io/badge/WebGPU_→_WebGL2-otomatik-2f8dff?style=flat-square&labelColor=0f2433)
 ![PWA](https://img.shields.io/badge/PWA-çevrimdışı-34c46a?style=flat-square&labelColor=0f2433)
-![Karakter](https://img.shields.io/badge/karakter-36-ff8a1f?style=flat-square&labelColor=0f2433)
+![Karakter](https://img.shields.io/badge/karakter-37-ff8a1f?style=flat-square&labelColor=0f2433)
 ![Dil](https://img.shields.io/badge/dil-TR_·_EN-d9c49a?style=flat-square&labelColor=0f2433)
 
 **[Oyna](https://hypervolley.vercel.app)** · [Özellikler](#-özellikler) · [Modlar](#-modlar) · [Karakterler](#-karakterler) · [Kontroller](#-kontroller) · [Geliştirme](#-geliştirme)
@@ -26,7 +26,7 @@
 <td width="50%" valign="top">
 
 **🏐 Oyun**
-- **36 karakter**, her birinin pasif ve aktif yeteneği ile kendine özgü **Hyper**'ı
+- **37 karakter**, her birinin pasif ve aktif yeteneği ile kendine özgü **Hyper**'ı
 - Hyper barı vuruşlarla dolar, bir sonraki aktif yetenekle patlar
 - **8 mod**: Maç, HyperMatch, Hayatta kalma, Zamana karşı, Turnuva, Kral sahası, Antrenman, İzle
 - 4 zorlukta yapay zeka; **Usta** gerçek fizikle ileriyi simüle edip vuruş planlar
@@ -79,7 +79,7 @@ Her sayıdan önce rastgele biri: Düşük Yerçekimi · Dev Top · Mini Top · 
 Her karakterin **1 pasif**, **1 aktif** yeteneği ve bir **Hyper**'ı var. Hyper barı dolunca "HYPER HAZIR" yazar; bir sonraki aktif kullanımda aktifin üstüne Hyper gelir.
 
 <details>
-<summary><b>36 karakterin tamamını göster</b></summary>
+<summary><b>37 karakterin tamamını göster</b></summary>
 
 | | Karakter | Tarz | Pasif | Aktif | Hyper |
 |:-:|---|---|---|---|---|
@@ -119,8 +119,9 @@ Her karakterin **1 pasif**, **1 aktif** yeteneği ve bir **Hyper**'ı var. Hyper
 | <img src="docs/chars/cinar.svg" width="32"> | **Diken** | Köklü | Dev Blob | **Kök Sal** · 15 sn<br><sub>Rakip 2.5 sn zıplayamaz</sub> | **Derin Kök**<br><sub>Rakip 5 sn zıplayamaz ve 2 sn yavaşlar</sub> |
 | <img src="docs/chars/kivilcim.svg" width="32"> | **Kıvılcım** | Sabotajcı | Hızlı Ayaklar | **Kısa Devre** · 18 sn<br><sub>Rakibin aktif yeteneği baştan beklemeye girer, Hyper barı %35 azalır</sub> | **Karartma**<br><sub>Rakibin Hyper barı sıfırlanır, 2 sn sersemler</sub> |
 | <img src="docs/chars/bora.svg" width="32"> | **Bora** | Ezici | Dev Blob | **Fırtına Darbesi** · 19 sn<br><sub>Rakibi fileden geriye savurur</sub> | **Kara Bora**<br><sub>Rakip çok daha uzağa savrulur ve 2.5 sn sersemler</sub> |
+| <img src="docs/chars/solmir.svg" width="32"> | **Solmir** | Güneş Bilgesi | Işık Toplayıcı | **Göz Kamaşması** · 18 sn<br><sub>Güneş parlaması: rakibin kontrolleri 2 sn gecikmeli çalışır</sub> | **Tutulma**<br><sub>Güneş tutulur: rakibin kontrolleri 5 sn daha çok gecikir, aktif yeteneği kilitlenir</sub> |
 
-**Pasifler:** Zıpır (%12 yüksek zıplama) · Hızlı Ayaklar (%10 hızlı) · Dev Blob (%10 büyük, %5 yavaş) · Sert Vuruş (%6 güçlü) · Süzülme (yavaş iniş) · Yumuşak Dokunuş (sert topu yavaşlatır) · Çift Zıplama · Zirve (Zenith'e özel)
+**Pasifler:** Zıpır (%12 yüksek zıplama) · Hızlı Ayaklar (%10 hızlı) · Dev Blob (%10 büyük, %5 yavaş) · Sert Vuruş (%6 güçlü) · Süzülme (yavaş iniş) · Yumuşak Dokunuş (sert topu yavaşlatır) · Çift Zıplama · Zirve (Zenith'e özel) · Işık Toplayıcı (Hyper barı %40 hızlı dolar, Solmir'e özel)
 
 </details>
 
@@ -158,7 +159,7 @@ src/
 │  ├─ physics.js      blob, top, file ve duvar çarpışmaları
 │  ├─ rules.js        3 dokunuş, sayı, servis, seri, hedef
 │  ├─ abilities.js    veri odaklı yetenekler
-│  ├─ hyper.js        36 Hyper
+│  ├─ hyper.js        37 Hyper
 │  ├─ characters.js   karakter listesi
 │  ├─ ai.js           yapay zeka ve Usta planlayıcısı
 │  └─ tournament.js · kingcourt.js · mods.js · replay.js · stats.js · timeScale.js

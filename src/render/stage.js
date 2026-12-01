@@ -82,7 +82,8 @@ class BlobView {
     // kaydırılır/ölçeklenir (her karede yeniden çizmek zayıf cihazlarda pahalı).
     const ey = -B.headY * R - R * 0.04;
     const e = this.eyes.clear();
-    for (const side of [-1, 1]) e.ellipse(side * R * 0.22, 0, R * 0.075, R * 0.14).fill({ color: 0x0d0f14, alpha: 0.9 });
+    if (c.eye != null) for (const side of [-1, 1]) e.ellipse(side * R * 0.22, 0, R * 0.16, R * 0.22).fill({ color: c.eye, alpha: 0.22 });   // parlayan gözler (Solmir)
+    for (const side of [-1, 1]) e.ellipse(side * R * 0.22, 0, R * 0.075, R * 0.14).fill({ color: c.eye ?? 0x0d0f14, alpha: c.eye != null ? 1 : 0.9 });
     this.eyeY = ey;
     const rr = CONFIG.abilities.miknatis.radius;
     this.magnetRing.clear()

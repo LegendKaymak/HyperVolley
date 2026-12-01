@@ -1202,7 +1202,7 @@ async function boot() {
           const b = e.blob;
           if (state === 'playing') matchStats.onAbility(b.team);
           sfx.ability(e.id);
-          const color = { gucVurusu: 0xff7a1a, havaAtilmasi: 0xffffff, miknatis: 0xb388ff, yavasZaman: 0x7fd8ff, kalkan: 0x7fe0ff, falso: 0xd28bff, isinlanma: 0x9aa0ff, roketZiplama: 0xff8ac8, agirTop: 0x8f949e, sersemlet: 0xc9a7ff, ruzgar: 0xdcf5a0, sisme: 0xe8b98f, tuyTop: 0xffffff, turbo: 0x9fd2ff, sasirt: 0x8ee0d4, kucult: 0xf5a3d8, onsezi: 0x9fb3ee, kesikTop: 0xe58ba3, deprem: 0xd4d79a, karaDelik: 0xff8f6b, ikinciSans: 0x6fe0b0, ayna: 0xa9cde0, dorukAtagi: 0xffd36b }[e.id] || 0xffffff;
+          const color = { gucVurusu: 0xff7a1a, havaAtilmasi: 0xffffff, miknatis: 0xb388ff, yavasZaman: 0x7fd8ff, kalkan: 0x7fe0ff, falso: 0xd28bff, isinlanma: 0x9aa0ff, roketZiplama: 0xff8ac8, agirTop: 0x8f949e, sersemlet: 0xc9a7ff, ruzgar: 0xdcf5a0, sisme: 0xe8b98f, tuyTop: 0xffffff, turbo: 0x9fd2ff, sasirt: 0x8ee0d4, kucult: 0xf5a3d8, onsezi: 0x9fb3ee, kesikTop: 0xe58ba3, deprem: 0xd4d79a, karaDelik: 0xff8f6b, ikinciSans: 0x6fe0b0, ayna: 0xa9cde0, dorukAtagi: 0xffd36b, gozKamasmasi: 0xffd27a }[e.id] || 0xffffff;
           ringBurst(b.x, b.y - b.r * 0.6, color, 18, 220);
           if (e.id === 'yavasZaman') ringBurst(gw.ball.x, gw.ball.y, color, 22, 260);
           break;
@@ -1270,6 +1270,28 @@ async function boot() {
           viewOf(t).impulse(3);
           break;
         }
+        case 'dazzle': {
+          // Göz Kamaşması: Solmir'den parlak ışık; rakibin gözlerinde patlama
+          const t = e.target, hy = t.y - t.r * 1.75;
+          ringBurst(e.blob.x, e.blob.y - e.blob.r * 1.7, 0xfff3c4, 22, 300);
+          ringBurst(t.x, hy, 0xffd27a, 18, 200);
+          P.emit({ tex: textures.glow, x: t.x, y: hy, life: 0.45, scale: 0.3, scaleEnd: 1.6, alpha: 0.9, alphaEnd: 0, tint: 0xfff3c4, blend: 'add' });
+          for (let k = 0; k < P.n(8); k++) {
+            const a = (k / 8) * Math.PI * 2;
+            P.emit({ tex: textures.spark, x: t.x, y: hy, vx: Math.cos(a) * 260, vy: Math.sin(a) * 260, life: 0.28,
+              scale: rand(0.8, 1.2), scaleEnd: 0.2, alpha: 0.9, tint: 0xffe9a3, blend: 'add', align: true, stretch: 0.004 });
+          }
+          viewOf(t).impulse(3);
+          break;
+        }
+        case 'eclipse':
+          // Hyper Tutulma: gökyüzü kararır, rakibin etrafında koyu altın halka
+          sfx.eclipse();
+          eclipseT = ECLIPSE_TIME;
+          stage.addTrauma(0.2);
+          ringBurst(e.target.x, e.target.y - e.target.r, 0x5a63b8, 24, 240);
+          ringBurst(e.target.x, e.target.y - e.target.r * 1.75, 0xffc94a, 16, 160);
+          break;
         case 'confuse':
           ringBurst(e.target.x, e.target.y - e.target.r * 1.9, 0x8ee0d4, 16, 160);
           viewOf(e.target).impulse(3);
@@ -1417,6 +1439,7 @@ async function boot() {
           ringBurst(e.x, e.y, 0xe8fff6, 10, 90);
           break;
         case 'point':
+          eclipseT = 0;
           onPoint(e);
           break;
       }
@@ -1424,8 +1447,17 @@ async function boot() {
   }
 
   /** Her fizik adımında sürekli parçacıklar (alevli iz, dash rüzgârı, mıknatıs). */
+  // Hyper Tutulma: gökyüzü katmanı kısa süre kararır (arka plan tonlama katmanı)
+  const ECLIPSE_TIME = 1.8;
+  let eclipseT = 0;
   function continuousFx() {
     const ball = gw.ball;
+    if (eclipseT > 0) {
+      eclipseT = Math.max(0, eclipseT - CONFIG.physics.step);
+      const p = 1 - eclipseT / ECLIPSE_TIME;   // 0 → 1
+      stage.tint.tint = 0x070a1e;
+      stage.tint.alpha = 0.55 * (p < 0.15 ? p / 0.15 : 1 - (p - 0.15) / 0.85);
+    }
     if (ball.visible && ball.spinTimer > 0 && Math.random() < 0.7) {
       const a = Math.random() * Math.PI * 2, r = ball.r + 4;
       P.emit({ tex: textures.dot, x: ball.x + Math.cos(a) * r, y: ball.y + Math.sin(a) * r, vx: -Math.sin(a) * 120 * Math.sign(ball.spin), vy: Math.cos(a) * 120 * Math.sign(ball.spin),
@@ -1473,6 +1505,17 @@ async function boot() {
         const a = performance.now() * -0.011 + Math.random() * 0.5, cy = b.y - b.r * 2.25;
         P.emit({ tex: textures.dot, x: b.x + Math.cos(a) * b.r * 0.6, y: cy + Math.sin(a) * 5, vx: 0, vy: -10, life: 0.3,
           scale: 0.5, scaleEnd: 0, tint: 0x8ee0d4, blend: 'add' });
+      }
+      if (b.dazzleTimer > 0 && Math.random() < 0.45) {
+        // Göz Kamaşması: gözlerin önünde parıldayan altın yıldızcıklar
+        P.emit({ tex: textures.dot, x: b.x + rand(-b.r * 0.5, b.r * 0.5), y: b.y - b.r * rand(1.55, 1.95), vx: rand(-20, 20), vy: rand(-20, 5), life: rand(0.2, 0.35),
+          scale: rand(0.35, 0.7), scaleEnd: 0, tint: pick([0xffd27a, 0xfff3c4, 0xffffff]), blend: 'add' });
+      }
+      if (b.sealTimer > 0 && Math.random() < 0.35) {
+        // Tutulma: yetenek mühürlü — başın üstünde koyu mor halka parçacıkları
+        const a = performance.now() * 0.006 + Math.random() * 0.4, cy = b.y - b.r * 2.4;
+        P.emit({ tex: textures.dot, x: b.x + Math.cos(a) * b.r * 0.7, y: cy + Math.sin(a) * 4, vx: 0, vy: 0, life: 0.35,
+          scale: 0.45, scaleEnd: 0, tint: 0x8a93e6, blend: 'add' });
       }
       if (b.stunTimer > 0 && Math.random() < 0.5) {
         // Sersemlet: başın üstünde dönen küçük parıltılar

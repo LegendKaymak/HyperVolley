@@ -264,14 +264,15 @@ class SideCard {
     const acc = accent(this.T);
     const x0 = this.X(this.right ? 42 : 6), y0 = 4, S = 36, cx = this.X(24), cy = 22;
     const max = blob.active.cooldown || 1;
-    const cd = blob.cooldown;
+    const sealed = blob.sealTimer > 0;   // Hyper Tutulma: yetenek mühürlü
+    const cd = sealed ? Math.max(blob.cooldown, blob.sealTimer) : blob.cooldown;
     const ready = cd <= 0;
     if (ready && !this.wasReady) this.pulse = 1;
     this.wasReady = ready;
     this.pulse = Math.max(0, this.pulse - dt * 2.2);
     // Kare sadece görünümü değişince yeniden çizilir: hazır/değil ve dolum dilimi (64 kademe)
     const fq = ready ? 64 : Math.floor((1 - cd / max) * 64);
-    const key = `${ready}|${fq}|${this.useKey}|${acc}`;
+    const key = `${ready}|${fq}|${this.useKey}|${acc}|${sealed}`;
     const redraw = key !== this.tileKey;
     this.tileKey = key;
     const g = redraw ? this.tile.clear() : null;
@@ -282,6 +283,11 @@ class SideCard {
         const k = luminance(acc) > 0.42 ? 0x14100a : 0xffffff;
         g.poly([cx + 2, cy - 11, cx - 6, cy + 2, cx - 1, cy + 2, cx - 3, cy + 11, cx + 6, cy - 2, cx + 1, cy - 2]).fill(k);
       }
+    } else if (sealed) {
+      // Mühürlü: koyu kare, mor halka ve çapraz çizgi
+      g.roundRect(x0, y0, S, S, 7).fill(0x0c0f24);
+      g.circle(cx, cy, 15).stroke({ width: 2, color: 0x8a93e6, alpha: 0.9 });
+      g.moveTo(cx - 10, cy + 10).lineTo(cx + 10, cy - 10).stroke({ width: 2, color: 0x8a93e6, alpha: 0.5 });
     } else {
       g.roundRect(x0, y0, S, S, 7).fill(0x08161f);
       // Saat gibi dolan dilim (12'den başlayıp saat yönünde)

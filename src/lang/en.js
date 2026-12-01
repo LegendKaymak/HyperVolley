@@ -239,6 +239,8 @@ const ABILITY_EN = {
   kokSal: ['Take Root', `The opponent can't jump for ${A.kokSal.duration} s`],
   kisaDevre: ['Short Circuit', `The opponent's active goes on full cooldown, their Hyper bar drops ${Math.round(A.kisaDevre.meterCut * 100)}%`],
   firtinaDarbesi: ['Storm Blast', 'Blows the opponent back away from the net'],
+  isikToplayici: ['Light Gatherer', `Hyper bar fills ${pct(A.isikToplayici.meterMul)}% faster`],
+  gozKamasmasi: ['Dazzle', `Solar flare: the opponent's controls lag for ${A.gozKamasmasi.duration} s`],
 };
 
 const STYLE_EN = {
@@ -246,7 +248,7 @@ const STYLE_EN = {
   'Pasör': 'Setter', 'Bombacı': 'Bomber', 'Ninja': 'Ninja', 'Uçan': 'Flyer', 'Duvar': 'Wall', 'Bozucu': 'Disruptor',
   'Taktisyen': 'Tactician', 'Tank': 'Tank', 'Çevik': 'Agile', 'Sürat': 'Speedster', 'Aldatıcı': 'Deceiver', 'Büyücü': 'Sorcerer',
   'Okuyucu': 'Reader', 'Keskin': 'Sharp', 'Dev': 'Giant', 'Yıldız': 'Star', 'Kurtarıcı': 'Rescuer', 'Kaleci': 'Keeper', 'Efsane': 'Legend',
-  'Avcı': 'Hunter', 'İllüzyonist': 'Illusionist', 'Yıkıcı': 'Destroyer', 'Zehirli': 'Venomous', 'Ezici': 'Crusher', 'Taşıyıcı': 'Bearer', 'Şifacı': 'Healer', 'Solist': 'Soloist', 'Kızgın': 'Scorcher', 'Nişancı': 'Marksman', 'Köklü': 'Rooted', 'Sabotajcı': 'Saboteur',
+  'Avcı': 'Hunter', 'İllüzyonist': 'Illusionist', 'Yıkıcı': 'Destroyer', 'Zehirli': 'Venomous', 'Ezici': 'Crusher', 'Taşıyıcı': 'Bearer', 'Şifacı': 'Healer', 'Solist': 'Soloist', 'Kızgın': 'Scorcher', 'Nişancı': 'Marksman', 'Köklü': 'Rooted', 'Sabotajcı': 'Saboteur', 'Güneş Bilgesi': 'Sun Sage',
 };
 
 const RULE_EN = {

@@ -542,6 +542,12 @@ export class AIController {
         if (b.stunTimer > 0.4 || b.confuseTimer > 0.2 || b.shrinkTimer > 0.5 || b.weakTimer > 0.5 || b.rootTimer > 0.4 || b.freezeTimer > 0.2 || (ball.vx * toNet < 0 && !mySide)) this.wantAbility = true;
         break;
       case 'korTop':
+      case 'gozKamasmasi': {
+        // Top rakibe gidiyor ve rakibin yer değiştirmesi gerekiyor: gecikmeli kontrolle yetişmesi zorlaşır
+        const opp = this.nearestOpp(world, ball.x) || world.blobs[1 - me];
+        if (ball.vx * toNet > 0 && sideOfX(this.predX) !== me && Math.abs(this.predX - opp.x) > 45) this.wantAbility = true;
+        break;
+      }
       case 'kokSal':
         // Top rakibe gidiyor: tam alacakları sırada
         if (ball.vx * toNet > 0 && sideOfX(this.predX) !== me) this.wantAbility = true;

@@ -326,9 +326,9 @@ kbd {
 .fighter.isReady .fpick { background: var(--foam); color: var(--chalk); }
 
 .mkCenter { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); width: 272px; display: flex; flex-direction: column; align-items: center; }
-.mkGrid { display: grid; grid-template-columns: repeat(9, 34px); gap: 4px; padding: 7px; border-radius: 12px; background: rgba(15, 36, 51, .8); }
+.mkGrid { display: grid; grid-template-columns: repeat(10, 32px); gap: 3px; padding: 7px; border-radius: 12px; background: rgba(15, 36, 51, .8); }
 .tile {
-  position: relative; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 8px; cursor: pointer; overflow: visible;
+  position: relative; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; cursor: pointer; overflow: visible;
   background: linear-gradient(180deg, #1d4258, #10293a); box-shadow: inset 0 -3px 0 var(--c);
 }
 .tile .pt { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 8px; }

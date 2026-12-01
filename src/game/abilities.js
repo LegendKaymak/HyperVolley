@@ -104,6 +104,12 @@ export const ABILITIES = [
     apply(b) { b.speedMul *= A.zirve.speedMul; b.jumpMul *= A.zirve.jumpHeightMul; },
     remove(b) { b.speedMul /= A.zirve.speedMul; b.jumpMul /= A.zirve.jumpHeightMul; },
   },
+  {
+    id: 'isikToplayici', type: 'passive', name: 'Işık Toplayıcı',
+    desc: `Hyper barı %${pct(A.isikToplayici.meterMul)} daha hızlı dolar`,
+    apply(b) { b.meterMul *= A.isikToplayici.meterMul; },
+    remove(b) { b.meterMul /= A.isikToplayici.meterMul; },
+  },
 
   // ---------------------------------------------------------------- AKTİFLER
   {
@@ -502,7 +508,7 @@ ABILITIES.push({
 export function cleanseTeam(team, ctx) {
   for (const f of ctx.blobs) {
     if (f.team !== team) continue;
-    f.stunTimer = f.confuseTimer = f.shrinkTimer = f.weakTimer = f.freezeTimer = f.knockTimer = f.rootTimer = 0;
+    f.stunTimer = f.confuseTimer = f.shrinkTimer = f.weakTimer = f.freezeTimer = f.knockTimer = f.rootTimer = f.dazzleTimer = f.sealTimer = 0;
   }
 }
 
@@ -553,7 +559,7 @@ ABILITIES.push({
   update(b, ctx, dt) {
     if (!(b.blessTimer > 0)) return;
     b.blessTimer = Math.max(0, b.blessTimer - dt);
-    b.stunTimer = b.confuseTimer = b.shrinkTimer = b.weakTimer = b.freezeTimer = b.knockTimer = b.rootTimer = 0;
+    b.stunTimer = b.confuseTimer = b.shrinkTimer = b.weakTimer = b.freezeTimer = b.knockTimer = b.rootTimer = b.dazzleTimer = b.sealTimer = 0;
   },
   remove(b) { b.blessTimer = 0; },
 }, {
@@ -605,7 +611,25 @@ ABILITIES.push({
     }
     return true;
   },
+}, {
+  id: 'gozKamasmasi', type: 'active', name: 'Göz Kamaşması',
+  cooldown: A.gozKamasmasi.cooldown, duration: A.gozKamasmasi.duration,
+  desc: `Güneş parlaması: rakibin kontrolleri ${A.gozKamasmasi.duration} sn gecikmeli çalışır`,
+  activate(b, ctx) {
+    if (!ctx.ball.active) return false;
+    for (const f of ctx.blobs) if (f.team !== b.team && !f.ghost) {
+      dazzle(f, A.gozKamasmasi.duration, A.gozKamasmasi.delay);
+      ctx.emit({ type: 'dazzle', blob: b, target: f });
+    }
+    return true;
+  },
 });
+
+/** Göz Kamaşması: kontroller gecikmeli (world.js geçmiş girişlerden okur). Uzun/güçlü olan kazanır. */
+export function dazzle(f, duration, delay) {
+  f.dazzleDelay = f.dazzleTimer > 0 ? Math.max(f.dazzleDelay, delay) : delay;
+  f.dazzleTimer = Math.max(f.dazzleTimer, duration);
+}
 
 /** Yakala: top blob'un üstünde tutulur; world.js süre bitince fırlatır. */
 export function catchBall(b, ball, ctx, mul = 1) {
@@ -684,7 +708,7 @@ export function unequip(blob) {
 /** Aktif yeteneği kullanmayı dener. Başarılıysa cooldown başlar. */
 export function tryActivate(blob, ctx) {
   const a = blob.active;
-  if (!a || blob.cooldown > 0) return false;
+  if (!a || blob.cooldown > 0 || blob.sealTimer > 0) return false;   // Tutulma: yetenek mühürlü
   if (!a.activate(blob, ctx)) return false;
   blob.cooldown = a.cooldown;
   blob.activeTimer = a.duration || 0;
@@ -731,4 +755,6 @@ export function cancelEffects(blob) {
   blob.fx.catch = 0;
   blob.weakTimer = 0;
   blob.knockTimer = 0;
+  blob.dazzleTimer = 0;
+  blob.sealTimer = 0;
 }
